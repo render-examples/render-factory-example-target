@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: sample-web
+    runtime: node
+    plan: starter
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: PORT
+        value: "10000"
+    previews:
+      generation: automatic
