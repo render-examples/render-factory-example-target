@@ -84,10 +84,13 @@ async function handler(req, res) {
 	res.end("Not found");
 }
 
-const port = Number(process.argv.find((a) => a.startsWith("--port"))?.split("=")[1]
-	?? process.argv[process.argv.indexOf("--port") + 1]
-	?? process.env.PORT
-	?? 3000);
+function portFromArgs(args) {
+	const index = args.findIndex((arg) => arg === "--port" || arg.startsWith("--port="));
+	if (index === -1) return undefined;
+	return args[index].includes("=") ? args[index].split("=")[1] : args[index + 1];
+}
+
+const port = Number(portFromArgs(process.argv.slice(2)) ?? process.env.PORT ?? 3000);
 
 const server = createServer(handler);
 server.listen(port, "0.0.0.0", () => {
