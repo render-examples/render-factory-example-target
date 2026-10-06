@@ -1,7 +1,7 @@
-# render-factory-sample
+# render-factory-example-target
 
 A small todo-list web app used as the target repository for
-[render-factory](https://github.com/render-examples/code-factory-demo).
+[render-factory](https://github.com/render-examples/render-factory).
 
 ## Quick start
 
